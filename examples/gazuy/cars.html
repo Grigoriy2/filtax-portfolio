@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автопарк — аренда авто в Москве от 1800 ₽/сут | ГАЗУЙ</title>
+<meta name="description" content="10 моделей в прокат: эконом, комфорт, бизнес, кроссоверы. Lada, Kia, Hyundai, VW, Toyota, BMW. Честные цены со страховкой, без залога на эконом.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F6BFF'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3E%D0%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .fchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;
+    font-weight:700;font-size:14px;cursor:pointer;transition:.2s;color:var(--ink-soft)}
+  .fchip:hover{border-color:var(--ink)}
+  .fchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page"><div class="shell stack">
+
+  <!-- NAV -->
+  <section class="card flush" style="padding-bottom:0">
+    <nav class="nav">
+      <a href="index.html" class="brand"><span class="logo">Г</span><b>ГАЗУЙ</b></a>
+      <div class="nav-links">
+        <a href="index.html">Главная</a><a href="cars.html" class="active">Автопарк</a>
+        <a href="booking.html">Бронирование</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a>
+      </div>
+      <div class="nav-right">
+        <a href="tel:+74951204567" class="nav-tel">+7 (495) 120-45-67</a>
+        <a href="booking.html" class="btn btn-primary">Забронировать</a>
+        <button class="burger" aria-label="Меню">☰</button>
+      </div>
+    </nav>
+    <div style="padding:40px 0 44px">
+      <span class="badge badge-yellow">10 машин в наличии</span>
+      <h1 style="font-weight:600;font-size:clamp(32px,4.4vw,52px);margin-top:16px">Наш <span class="accent">автопарк</span></h1>
+      <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:560px;margin-top:14px">
+        От бюджетной Гранты до бизнес-седана. Все цены — с ОСАГО и мойкой внутри. Выбирайте класс:</p>
+      <div class="chips mt-m" data-filterbar>
+        <button class="fchip active" data-filter="all">Все</button>
+        <button class="fchip" data-filter="economy">Эконом</button>
+        <button class="fchip" data-filter="comfort">Комфорт</button>
+        <button class="fchip" data-filter="business">Бизнес</button>
+        <button class="fchip" data-filter="suv">Кроссоверы</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ -->
+  <section class="card">
+    <div class="grid g-3" id="fleet">
+
+      <!-- Granta -->
+      <article class="car" data-cat="economy">
+        <div class="car-ph"><span class="badge badge-yellow tag">Хит · эконом</span>
+          <img src="../../photo/stock/udd396aa8218d.jpg" alt="Lada Granta"></div>
+        <div class="car-body"><h3>Lada Granta</h3>
+          <div class="car-spec"><span>⚙ Механика</span><span>👥 5 мест</span><span>⛽ Бензин</span></div>
+          <p class="joke">Пригоняем НЕ разбитую вхлам. Честно.</p>
+          <div class="car-foot"><div class="price">1 800 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Lada%20Granta" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- Vesta -->
+      <article class="car" data-cat="economy">
+        <div class="car-ph"><span class="badge badge-soft tag">Эконом+</span>
+          <img src="../../photo/stock/uac34d59d87b9.jpg" alt="Lada Vesta"></div>
+        <div class="car-body"><h3>Lada Vesta</h3>
+          <div class="car-spec"><span>⚙ Механика</span><span>👥 5 мест</span><span>❄ Кондиционер</span></div>
+          <p class="joke">Та же Лада, но уже с претензией на премиум.</p>
+          <div class="car-foot"><div class="price">2 200 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Lada%20Vesta" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- Rio -->
+      <article class="car" data-cat="comfort">
+        <div class="car-ph"><span class="badge badge-soft tag">Комфорт</span>
+          <img src="../../photo/stock/u1e5bbca89ac8.jpg" alt="Kia Rio"></div>
+        <div class="car-body"><h3>Kia Rio</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 5 мест</span><span>❄ Климат</span></div>
+          <p class="joke">Народный выбор: не дорого и не стыдно.</p>
+          <div class="car-foot"><div class="price">2 600 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Kia%20Rio" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- Solaris -->
+      <article class="car" data-cat="comfort">
+        <div class="car-ph"><span class="badge badge-soft tag">Комфорт</span>
+          <img src="../../photo/stock/u63d22b1163e2.jpg" alt="Hyundai Solaris"></div>
+        <div class="car-body"><h3>Hyundai Solaris</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 5 мест</span><span>❄ Климат</span></div>
+          <p class="joke">Таксисты не дадут соврать — ездит вечно.</p>
+          <div class="car-foot"><div class="price">2 600 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Hyundai%20Solaris" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- Polo -->
+      <article class="car" data-cat="comfort">
+        <div class="car-ph"><span class="badge badge-soft tag">Комфорт</span>
+          <img src="../../photo/stock/u86de98d3f755.jpg" alt="Volkswagen Polo"></div>
+        <div class="car-body"><h3>Volkswagen Polo</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 5 мест</span><span>🇩🇪 Немец</span></div>
+          <p class="joke">Немецкая сборка по цене без пафоса.</p>
+          <div class="car-foot"><div class="price">2 900 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Volkswagen%20Polo" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- Outlander -->
+      <article class="car" data-cat="suv">
+        <div class="car-ph"><span class="badge badge-dark tag">Кроссовер</span>
+          <img src="../../photo/stock/u8d08716391ec.jpg" alt="Mitsubishi Outlander"></div>
+        <div class="car-body"><h3>Mitsubishi Outlander</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 7 мест</span><span>🏔 4WD</span></div>
+          <p class="joke">Семью, собаку и палатку увезёт без вопросов.</p>
+          <div class="car-foot"><div class="price">4 500 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Mitsubishi%20Outlander" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- Camry -->
+      <article class="car" data-cat="business">
+        <div class="car-ph"><span class="badge badge-dark tag">Бизнес</span>
+          <img src="../../photo/stock/u1847a9260204.jpg" alt="Toyota Camry"></div>
+        <div class="car-body"><h3>Toyota Camry</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 5 мест</span><span>🪑 Кожа</span></div>
+          <p class="joke">Классика жанра «у меня всё схвачено».</p>
+          <div class="car-foot"><div class="price">5 500 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Toyota%20Camry" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- K5 -->
+      <article class="car" data-cat="business">
+        <div class="car-ph"><span class="badge badge-dark tag">Бизнес</span>
+          <img src="../../photo/stock/uf469bd2b820f.jpg" alt="Kia K5"></div>
+        <div class="car-body"><h3>Kia K5</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 5 мест</span><span>✨ Стиль</span></div>
+          <p class="joke">Выглядит дороже, чем стоит аренда. Пользуйтесь.</p>
+          <div class="car-foot"><div class="price">5 900 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Kia%20K5" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- BMW 5 -->
+      <article class="car" data-cat="business">
+        <div class="car-ph"><span class="badge badge-dark tag">Премиум</span>
+          <img src="../../photo/stock/u4a3e7d1fba75.jpg" alt="BMW 5 series"></div>
+        <div class="car-body"><h3>BMW 5 series</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 5 мест</span><span>🚀 Драйв</span></div>
+          <p class="joke">Для тех случаев, когда нужно произвести впечатление.</p>
+          <div class="car-foot"><div class="price">9 900 ₽<small> /сут</small></div>
+            <a href="booking.html?car=BMW%205%20series" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+      <!-- V-class -->
+      <article class="car" data-cat="suv">
+        <div class="car-ph"><span class="badge badge-dark tag">Минивэн</span>
+          <img src="../../photo/stock/uf7ff61f04ede.jpg" alt="Mercedes V-class"></div>
+        <div class="car-body"><h3>Mercedes V-class</h3>
+          <div class="car-spec"><span>⚙ Автомат</span><span>👥 7 мест</span><span>🧳 Трансфер</span></div>
+          <p class="joke">Вся компания едет в одной машине и не ссорится.</p>
+          <div class="car-foot"><div class="price">8 900 ₽<small> /сут</small></div>
+            <a href="booking.html?car=Mercedes%20V-class" class="btn btn-dark" style="padding:11px 18px">Взять</a></div></div>
+      </article>
+
+    </div>
+    <p class="note mt-l">Все цены указаны за сутки и уже включают ОСАГО, мойку и сезонную резину. От 7 суток — скидка 12%. Подробные условия — на странице «О нас».</p>
+  </section>
+
+  <!-- CTA мини -->
+  <section class="card dark center">
+    <h2 style="color:#fff;font-weight:600;font-size:clamp(24px,3vw,34px)">Не знаете, что выбрать?</h2>
+    <p class="muted" style="max-width:500px;margin:12px auto 0">Напишите, для чего нужна машина — подберём оптимальный вариант по бюджету. Без навязывания.</p>
+    <div class="row center mt-m" style="justify-content:center">
+      <a href="https://t.me/gazuy_rent" class="btn btn-primary">Спросить в Telegram</a>
+      <a href="booking.html" class="btn btn-light">Перейти к бронированию</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="foot-grid">
+      <div><a href="index.html" class="brand" style="margin-bottom:14px"><span class="logo">Г</span><b>ГАЗУЙ</b></a>
+        <p class="muted" style="font-size:14px;line-height:1.6;max-width:260px">Прокат автомобилей в Москве. Онлайн-бронирование, подача к подъезду, без сюрпризов.</p></div>
+      <div><div style="font-weight:700;margin-bottom:12px">Меню</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+          <a href="cars.html">Автопарк</a><a href="booking.html">Бронирование</a>
+          <a href="about.html">О компании</a><a href="contacts.html">Контакты</a></div></div>
+      <div><div style="font-weight:700;margin-bottom:12px">Контакты</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+          <a href="tel:+74951204567">+7 (495) 120-45-67</a><a href="mailto:hello@gazuy.ru">hello@gazuy.ru</a>
+          <a href="https://t.me/gazuy_rent">Telegram: @gazuy_rent</a></div></div>
+      <div><div style="font-weight:700;margin-bottom:12px">Режим</div>
+        <div class="muted" style="font-size:14px;line-height:1.7">Пн–Вс<br>08:00 – 23:00<br>Поддержка 24/7</div></div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> ГАЗУЙ. Прокат авто в Москве.</span>
+      <span>ИП Григорьев Г.Г. · ОГРНИП 000000000000000</span></div>
+  </footer>
+
+</div></div>
+<script src="app.js"></script>
+<script>
+  // фильтр автопарка по классу
+  var bar = document.querySelector('[data-filterbar]');
+  if (bar) bar.addEventListener('click', function (e) {
+    var b = e.target.closest('.fchip'); if (!b) return;
+    bar.querySelectorAll('.fchip').forEach(function (c) { c.classList.remove('active'); });
+    b.classList.add('active');
+    var f = b.dataset.filter;
+    document.querySelectorAll('#fleet .car').forEach(function (car) {
+      car.style.display = (f === 'all' || car.dataset.cat === f) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

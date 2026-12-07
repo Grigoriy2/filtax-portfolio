@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Григорий Чу — цифровые продукты под ключ</title>
+<meta name="description" content="Инди-разработчик: сайты, Telegram-боты, AI-решения и автоматизация под ключ. Один специалист вместо команды подрядчиков.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F1EB;--card:#FFFFFF;--card-2:#FBFAF6;
+    --ink:#161310;--ink-2:#36322C;--muted:#716C62;
+    --line:rgba(22,19,16,.09);--line-2:rgba(22,19,16,.14);
+    --accent:#10B9A6;--accent-ink:#FFFFFF;--accent-soft:#D6F4F0;--accent-tint:rgba(16,185,166,.10);
+    --dark:#161310;--dark-2:#1F1B17;
+    --ok:#16B877;
+    --r:16px;--r-lg:26px;--r-xl:36px;--pill:999px;
+    --sh-sm:0 1px 2px rgba(22,19,16,.04),0 12px 26px -20px rgba(22,19,16,.3);
+    --sh:0 2px 8px rgba(22,19,16,.05),0 36px 70px -45px rgba(22,19,16,.5);
+    --sh-orange:0 16px 34px -14px rgba(16,185,166,.55);
+    --container:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#fff}
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-thumb{background:rgba(22,19,16,.18);border-radius:999px;border:3px solid var(--bg)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 28px}
+  @media(max-width:560px){.wrap{padding:0 20px}}
+  .section{padding:82px 0}
+  @media(max-width:720px){.section{padding:56px 0}}
+
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .bg i{position:absolute;border-radius:50%;filter:blur(150px)}
+  .bg i:nth-child(1){width:520px;height:520px;top:-200px;right:-120px;background:rgba(16,185,166,.14)}
+  .bg i:nth-child(2){width:440px;height:440px;top:55%;left:-180px;background:rgba(16,185,166,.06)}
+
+  /* NAV */
+  header{position:fixed;inset:16px 0 auto;z-index:60}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:calc(var(--container) - 56px);margin:0 auto;width:calc(100% - 56px);
+    padding:10px 10px 10px 24px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid var(--line);border-radius:var(--pill);box-shadow:var(--sh-sm)}
+  @media(max-width:560px){nav{width:calc(100% - 40px)}}
+  .brand{font-weight:800;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:3px}
+  .brand .dot{color:var(--accent)}
+  .nav-links{display:flex;gap:2px}
+  .nav-links a{color:var(--muted);font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:var(--pill);transition:.2s}
+  .nav-links a:hover{color:var(--ink);background:var(--accent-tint)}
+  @media(max-width:880px){.nav-links{display:none}}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-weight:700;font-size:15px;letter-spacing:-.01em;
+    padding:14px 26px;border-radius:var(--pill);border:1.5px solid transparent;cursor:pointer;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s,border-color .2s,color .2s}
+  .btn svg{width:17px;height:17px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink);box-shadow:var(--sh-orange)}
+  .btn-accent:hover{transform:translateY(-2px);box-shadow:0 22px 44px -14px rgba(16,185,166,.7)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{transform:translateY(-2px);background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .btn-sm{padding:11px 20px;font-size:14px}
+
+  /* HERO (сохранён — единственный блок, который понравился) */
+  .hero{padding:148px 0 72px}
+  @media(max-width:920px){.hero{padding:120px 0 48px}}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+  h1{font-size:clamp(32px,4.4vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+  h1 .hl{color:var(--accent)}
+  .lead{margin-top:24px;font-size:19px;color:var(--muted);line-height:1.6;max-width:500px}
+  .cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+  .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+  .stats .n{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .stats .n em{color:var(--accent);font-style:normal}
+  .stats .l{font-size:13.5px;color:var(--muted);margin-top:4px;max-width:14ch}
+
+  .photo{position:relative;justify-self:center;width:100%;max-width:400px;aspect-ratio:1/1}
+  .photo .circle{position:absolute;inset:0;border-radius:50%;background:var(--accent);
+    background-image:radial-gradient(circle at 30% 20%,#2FD1C0,var(--accent) 70%)}
+  .photo .dots{position:absolute;top:6%;right:4%;width:86px;height:86px;opacity:.9;
+    background-image:radial-gradient(var(--ink) 1.6px,transparent 1.7px);background-size:14px 14px}
+  .photo .frame{position:absolute;inset:8% 6% 0 6%;border-radius:50% 50% 34% 34%;overflow:hidden}
+  .photo .frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .photo .badge{position:absolute;left:-10px;bottom:16%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--sh);max-width:190px}
+  .photo .badge .top{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .photo .badge .top .live{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .photo .badge .txt{font-size:13.5px;color:var(--ink);margin-top:5px;line-height:1.35;font-weight:600}
+  .photo .pill-tag{position:absolute;right:-6px;top:14%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:var(--pill);box-shadow:var(--sh)}
+  @media(max-width:920px){.photo{max-width:330px}}
+
+  /* SECTION LABEL — редакторский заголовок секции */
+  .slabel{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+  .slabel .lhs{max-width:720px}
+  .slabel .tag{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .slabel h2{margin-top:14px;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.035em;font-weight:800;line-height:1.02}
+  .slabel h2 .hl{color:var(--accent)}
+  .slabel .rhs{color:var(--muted);font-size:16px;max-width:30ch;line-height:1.55}
+
+  /* SERVICES — список-меню с крупными номерами */
+  .svc-list{border-top:1px solid var(--line-2)}
+  .srow{display:grid;grid-template-columns:72px 1fr 300px 52px;align-items:center;gap:24px;
+    padding:30px 16px;border-bottom:1px solid var(--line-2);position:relative;transition:padding .3s cubic-bezier(.2,.7,.2,1)}
+  .srow::before{content:"";position:absolute;inset:0;background:var(--accent-tint);opacity:0;transition:opacity .3s;z-index:-1;border-radius:14px}
+  .srow:hover{padding-left:28px}
+  .srow:hover::before{opacity:1}
+  .srow .idx{font-size:15px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .srow:hover .idx{color:var(--accent)}
+  .srow .ttl{font-size:clamp(23px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.05;transition:color .25s}
+  .srow:hover .ttl{color:var(--accent)}
+  .srow .ttl .price{display:block;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:7px}
+  .srow .desc{color:var(--muted);font-size:15px;line-height:1.55}
+  .srow .go{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;justify-self:end;transition:.3s}
+  .srow .go svg{width:20px;height:20px;transition:transform .25s}
+  .srow:hover .go{background:var(--accent);border-color:transparent;color:#fff}
+  .srow:hover .go svg{transform:translate(2px,-2px)}
+  @media(max-width:860px){
+    .srow{grid-template-columns:auto 1fr;gap:10px 18px;padding:24px 14px}
+    .srow .desc{grid-column:2;max-width:none}
+    .srow .go{grid-row:1/3;grid-column:3;align-self:center}
+    .srow:hover{padding-left:20px}
+  }
+  @media(max-width:560px){.srow .go{display:none}}
+
+  /* WORK — избранные проекты крупными строками */
+  .work{display:flex;flex-direction:column;gap:20px}
+  .proj{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r-xl);padding:42px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+  .proj:hover{transform:translateY(-5px);box-shadow:var(--sh);border-color:transparent}
+  .proj:nth-child(even){grid-template-columns:1.1fr .9fr}
+  .proj:nth-child(even) .proj-visual{order:-1}
+  @media(max-width:860px){.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:28px;padding:30px 24px}.proj:nth-child(even) .proj-visual{order:0}}
+  .proj .num{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+  .proj h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-top:12px}
+  .proj .ptag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:10px}
+  .proj .pdesc{color:var(--muted);font-size:16px;line-height:1.6;margin-top:16px;max-width:46ch}
+  .proj .kpis{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px}
+  .proj .kpi .n{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .proj .kpi .n em{color:var(--accent);font-style:normal}
+  .proj .kpi .l{font-size:12.5px;color:var(--muted);margin-top:5px;max-width:15ch}
+  .proj-visual{border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(160deg,#2A2622,#161310);min-height:260px;display:grid;place-items:center;padding:34px;position:relative}
+  .proj-visual .big{font-size:clamp(40px,7vw,86px);font-weight:800;letter-spacing:-.05em;color:#fff;line-height:.9;text-align:center}
+  .proj-visual .big em{color:var(--accent);font-style:normal}
+  .proj-visual .sub{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(255,255,255,.5);font-size:13px;font-weight:600}
+
+  /* BOTS strip — реальные скрины телефонов */
+  .bots{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:44px}
+  @media(max-width:720px){.bots{padding:30px 22px}}
+  .bots h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em}
+  .bots .bsub{color:var(--muted);font-size:16px;margin-top:10px;max-width:52ch;line-height:1.55}
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  @media(max-width:720px){.bgrid{grid-template-columns:1fr}}
+  .bcard{text-align:center}
+  .bshot{background:linear-gradient(165deg,#F0EEE8,#E4E1D8);border-radius:22px;padding:26px 26px 0;display:flex;justify-content:center;overflow:hidden}
+  .bshot img{width:66%;max-width:190px;border-radius:14px 14px 0 0;box-shadow:0 20px 42px -16px rgba(0,0,0,.4);display:block}
+  .bcard h4{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:20px}
+  .bcard p{color:var(--muted);font-size:14px;margin-top:7px;line-height:1.5;padding:0 8px}
+
+  /* ABOUT — живой редакторский блок */
+  .about{display:grid;grid-template-columns:200px 1fr;gap:50px}
+  @media(max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+  .about .lbl{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:10px}
+  .about .big{font-size:clamp(24px,3.1vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.28}
+  .about .big .hl{color:var(--accent)}
+  .about p{color:var(--muted);font-size:17px;line-height:1.7;margin-top:22px;max-width:60ch}
+  .about .sign{display:flex;align-items:center;gap:14px;margin-top:30px}
+  .about .sign img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:1px solid var(--line-2)}
+  .about .sign .nm{font-weight:800;font-size:15px}
+  .about .sign .rl{font-size:13px;color:var(--muted);margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .chip{font-size:13.5px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);padding:8px 15px;border-radius:var(--pill)}
+
+  /* REVIEWS — светлые карточки */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:920px){.rev-grid{grid-template-columns:1fr}}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column}
+  .rev .stars{color:var(--accent);font-size:15px;letter-spacing:2px}
+  .rev blockquote{margin-top:14px;font-size:16px;color:var(--ink-2);line-height:1.6;flex:1}
+  .rev .who{display:flex;align-items:center;gap:12px;margin-top:24px}
+  .rev .who .av{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:15px}
+  .rev .who img.av{object-fit:cover;object-position:center;border:1.5px solid var(--line)}
+  .rev .who .nm{font-size:14px;font-weight:800}
+  .rev .who .rl{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(150deg,#1C1815,#100D0B);border-radius:var(--r-xl);padding:60px 56px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+  .contact::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;background:rgba(16,185,166,.26);filter:blur(130px);top:-150px;left:-130px;pointer-events:none}
+  @media(max-width:920px){.contact{grid-template-columns:1fr;padding:38px 26px;gap:30px}}
+  .contact h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.035em;font-weight:800;line-height:1.02;position:relative}
+  .contact h2 .hl{color:var(--accent)}
+  .contact .sub{color:rgba(255,255,255,.65);font-size:17px;margin-top:16px;max-width:420px;position:relative}
+  .contact .me{display:flex;align-items:center;gap:13px;margin-bottom:22px;position:relative}
+  .contact .me img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid rgba(16,185,166,.5)}
+  .contact .me .nm{font-weight:800}
+  .contact .me .rl{font-size:13px;color:rgba(255,255,255,.55);margin-top:2px}
+  .contact .links{display:flex;flex-direction:column;gap:10px;margin-top:24px;position:relative}
+  .contact .links a{color:rgba(255,255,255,.82);font-size:15px;font-weight:600;transition:.2s;width:fit-content}
+  .contact .links a:hover{color:#fff;transform:translateX(3px)}
+  .contact .actions{display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
+  .contact .btn-white{background:var(--accent);color:#fff;justify-content:center;padding:17px 24px;font-size:16px;box-shadow:var(--sh-orange)}
+  .contact .btn-white:hover{transform:translateY(-2px);box-shadow:0 22px 44px -14px rgba(16,185,166,.7)}
+  .contact .btn-oline{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18);justify-content:center;padding:17px 24px;font-size:15px}
+  .contact .btn-oline:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+  .contact .note{text-align:center;font-size:12.5px;color:rgba(255,255,255,.4);margin-top:4px}
+
+  /* FOOTER */
+  footer{padding:44px 0 50px}
+  .foot{background:var(--dark);border-radius:var(--r-xl);padding:40px 44px;color:#fff}
+  @media(max-width:720px){.foot{padding:30px 24px}}
+  .foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .foot .brand-f{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .foot .brand-f .dot{color:var(--accent)}
+  .foot .brand-f p{font-weight:500;font-size:14px;color:rgba(255,255,255,.55);margin-top:10px;max-width:34ch;line-height:1.5}
+  .foot nav{display:flex;gap:24px;flex-wrap:wrap;padding:0;background:none;border:none;position:static;width:auto;box-shadow:none;backdrop-filter:none}
+  .foot nav a{color:rgba(255,255,255,.65);font-size:14.5px;font-weight:600;transition:.2s}
+  .foot nav a:hover{color:#fff}
+  .foot-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+  .foot .cr{font-size:12.5px;color:rgba(255,255,255,.4)}
+
+  .reveal{opacity:1}
+  .gsap-ready .reveal{opacity:0}
+
+  @media(max-width:600px){.contact .actions .btn-oline,.contact .actions .btn-outline{display:none}}
+/*hide-call-mail-mobile*/</style>
+</head>
+<body>
+  <div class="bg"><i></i><i></i></div>
+
+  <header>
+    <nav>
+      <a href="#" class="brand">Григорий Чу<span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#work">Проекты</a>
+        <a href="#about">Обо мне</a>
+        <a href="#reviews">Отзывы</a>
+      </div>
+      <a href="#contact" class="btn btn-dark btn-sm">Обсудить проект</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="reveal">Привет, я Григорий. Делаю цифровые продукты, которые <span class="hl">приносят результат</span></h1>
+        <p class="lead reveal">Сайты, Telegram-боты, AI-решения и автоматизация под ключ. Один специалист вместо команды подрядчиков — от идеи до запуска и поддержки.</p>
+        <div class="cta reveal">
+          <a href="#services" class="btn btn-accent">Выбрать услугу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#work" class="btn btn-ghost">Смотреть проекты</a>
+        </div>
+        <div class="stats reveal">
+          <div><div class="n">70<em>+</em></div><div class="l">проектов запущено</div></div>
+          <div><div class="n">7 <em>дн.</em></div><div class="l">средний срок запуска</div></div>
+          <div><div class="n">5</div><div class="l">направлений в одном окне</div></div>
+        </div>
+      </div>
+
+      <div class="photo reveal">
+        <div class="circle"></div>
+        <div class="dots"></div>
+        <div class="frame">
+          <img src="photo/img_1.png" alt="Григорий Чу" onerror="this.onerror=null;this.src='photo/grigory.jpg'">
+        </div>
+        <span class="pill-tag">IT-специалист</span>
+        <div class="badge">
+          <div class="top"><span class="live"></span> Онлайн</div>
+          <div class="txt">Отвечаю в течение дня</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="slabel reveal">
+        <div class="lhs">
+          <div class="tag">Услуги</div>
+          <h2>Беру проект целиком — <span class="hl">от замысла до результата</span></h2>
+        </div>
+        <p class="rhs">Без подрядчиков и посредников. Вы объясняете задачу один раз — я отвечаю за весь путь.</p>
+      </div>
+
+      <div class="svc-list">
+        <a href="services/site.html" class="srow reveal">
+          <div class="idx">01</div>
+          <div class="ttl">Сайты и лендинги<span class="price">от 30 000 ₽</span></div>
+          <div class="desc">Премиальный дизайн, тексты и аналитика. Не картинка, а инструмент заявок.</div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="services/telegram.html" class="srow reveal">
+          <div class="idx">02</div>
+          <div class="ttl">Telegram-боты<span class="price">от 15 000 ₽</span></div>
+          <div class="desc">Продажи, подписки, оплаты и автоматизация рутины внутри Telegram.</div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="services/ai.html" class="srow reveal">
+          <div class="idx">03</div>
+          <div class="ttl">AI-решения и интеграции<span class="price">индивидуально</span></div>
+          <div class="desc">Чат-боты, генерация контента и связки, экономящие часы каждый день.</div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a href="services/automation.html" class="srow reveal">
+          <div class="idx">04</div>
+          <div class="ttl">Автоматизация процессов<span class="price">от 10 000 ₽</span></div>
+          <div class="desc">Связываю сервисы, CRM и таблицы — рутина работает без вас.</div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <!-- СКРЫТО (временно): Техспец для онлайн-школ
+        <a href="services/edtech.html" class="srow reveal">
+          <div class="idx">05</div>
+          <div class="ttl">Техспец для онлайн-школ<span class="price">от 20 000 ₽</span></div>
+          <div class="desc">GetCourse, вебинары и воронки — запуски без падений.</div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        -->
+        <a href="services/saas.html" class="srow reveal">
+          <div class="idx">05</div>
+          <div class="ttl">SaaS и MVP под ключ<span class="price">индивидуально</span></div>
+          <div class="desc">Кабинет, подписки, Mini App — запуск продукта с нуля.</div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="slabel reveal">
+        <div class="lhs">
+          <div class="tag">Избранные проекты</div>
+          <h2>Не макеты из портфолио, а <span class="hl">работающие продукты</span></h2>
+        </div>
+        <p class="rhs">С оплатами, реальной нагрузкой и поддержкой после запуска.</p>
+      </div>
+
+      <div class="work">
+        <div class="proj reveal">
+          <div>
+            <div class="num">01 — VPN · мультиплатформа</div>
+            <h3>Дракон VPN</h3>
+            <p class="pdesc">VPN-сервис под ключ: приложения Android, Windows, Linux и iOS на одном ядре, биллинг, оплата картой и подписки, админ-панель и Telegram-бот. От протоколов на сервере до кнопки «Подключить» у пользователя.</p>
+            <div class="kpis">
+              <div class="kpi"><div class="n"><em>4</em></div><div class="l">платформы на одном ядре</div></div>
+              <div class="kpi"><div class="n">VLESS<em>+</em></div><div class="l">обход DPI-блокировок РФ</div></div>
+              <div class="kpi"><div class="n">24/7</div><div class="l">автооплата и продление</div></div>
+            </div>
+          </div>
+          <div class="proj-visual">
+            <div class="big">Дракон<br><em>VPN</em></div>
+            <div class="sub">Android · Windows · Linux · iOS</div>
+          </div>
+        </div>
+
+        <div class="proj reveal">
+          <div>
+            <div class="num">02 — Fintech · API ФНС</div>
+            <h3>НалогЛегко</h3>
+            <p class="pdesc">Сервис авто-чеков и налогов для самозанятых: прямая интеграция с «Мой налог», автопилот пробития чеков, расчёт налога. Полноценный веб-кабинет B2C + B2B.</p>
+            <div class="kpis">
+              <div class="kpi"><div class="n">API</div><div class="l">прямая связь с ФНС</div></div>
+              <div class="kpi"><div class="n">авто</div><div class="l">чеки без ручной рутины</div></div>
+              <div class="kpi"><div class="n">B2B<em>+</em></div><div class="l">кабинет для бизнеса</div></div>
+            </div>
+          </div>
+          <div class="proj-visual">
+            <div class="big">Налог<br><em>Легко</em></div>
+            <div class="sub">интеграция с «Мой налог»</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- боты -->
+      <div class="bots reveal">
+        <h3>И ещё боты в Telegram</h3>
+        <p class="bsub">Готовые продукты с оплатами, подписками и личными кабинетами прямо внутри Telegram.</p>
+        <div class="bgrid">
+          <div class="bcard">
+            <div class="bshot"><img src="photo/img_7.png" alt="FastSaveVPN бот"></div>
+            <h4>FastSaveVPN</h4>
+            <p>Личный кабинет, тарифы, баланс и автопродление подписки прямо в боте.</p>
+          </div>
+          <div class="bcard">
+            <div class="bshot"><img src="photo/img_6.png" alt="SubTick бот"></div>
+            <h4>SubTick</h4>
+            <p>Щит от лишних списаний: напоминает перед оплатой и считает траты на подписки.</p>
+          </div>
+          <div class="bcard">
+            <div class="bshot"><img src="photo/img_8.png" alt="Бот продаж и клубов"></div>
+            <h4>Клубы и продажи</h4>
+            <p>Приём заявок, консультации и оплаты курсов — продажи на автопилоте 24/7.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="lbl reveal">Обо мне</div>
+      <div>
+        <div class="big reveal">Я закрываю задачу <span class="hl">целиком</span> — дизайн, код, боты, AI и автоматизацию. Один человек вместо переписки между подрядчиками.</div>
+        <p class="reveal">Я самоучка, который влюбился в создание цифровых продуктов. Начинал с сайтов, а сейчас веду проект от идеи до работающего результата. Мне важно не «сдать проект», а чтобы он реально работал на ваши деньги — поэтому список направлений постоянно растёт.</p>
+        <div class="chips reveal">
+          <span class="chip">Дизайн</span>
+          <span class="chip">Разработка</span>
+          <span class="chip">Telegram-боты</span>
+          <span class="chip">AI-интеграции</span>
+          <span class="chip">Автоматизация</span>
+          <span class="chip">Запуск и поддержка</span>
+        </div>
+        <div class="sign reveal">
+          <img src="photo/grigory.jpg" alt="Григорий Чу" onerror="this.style.display='none'">
+          <div><div class="nm">Григорий Чу</div><div class="rl">IT-специалист под ключ</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="slabel reveal">
+        <div class="lhs">
+          <div class="tag">Отзывы</div>
+          <h2>Что говорят <span class="hl">клиенты</span></h2>
+        </div>
+      </div>
+      <div class="rev-grid">
+        <figure class="rev reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Сайт получился дороже, чем я представляла. Заявки пошли в первую же неделю.»</blockquote>
+          <figcaption class="who"><img class="av" src="photo/rev-maria.jpg" alt="Мария Л." loading="lazy"><div><div class="nm">Мария Л.</div><div class="rl">психолог</div></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Заказал Telegram-бота с оплатами — всё чётко по срокам, ещё и решения подсказал.»</blockquote>
+          <figcaption class="who"><img class="av" src="photo/rev-dmitry.jpg" alt="Дмитрий К." loading="lazy"><div><div class="nm">Дмитрий К.</div><div class="rl">онлайн-магазин</div></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Удобно, что один человек закрыл и сайт, и бота, и автоматизацию. Экономит кучу нервов.»</blockquote>
+          <figcaption class="who"><img class="av" src="photo/rev-elena.jpg" alt="Елена С." loading="lazy"><div><div class="nm">Елена С.</div><div class="rl">коуч</div></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <div class="me">
+            <img src="photo/grigory.jpg" alt="Григорий Чу" onerror="this.style.display='none'">
+            <div><div class="nm">Григорий Чу</div><div class="rl">IT-специалист под ключ</div></div>
+          </div>
+          <h2>Есть идея проекта? Давайте обсудим</h2>
+          <p class="sub">Напишите пару слов о задаче — подскажу решение и оценю стоимость. Бесплатно, в тот же день.</p>
+          <div class="links">
+            <a href="tel:+79002709555">✆ +7 900 270-95-55</a>
+            <a href="mailto:blackwhite8990@yandex.ru">✉ blackwhite8990@yandex.ru</a>
+            <a href="https://t.me/GrigoriyChu" target="_blank" rel="noopener">✈ Telegram: @GrigoriyChu</a>
+          </div>
+        </div>
+        <div class="actions">
+          <a href="https://t.me/GrigoriyChu" target="_blank" rel="noopener" class="btn btn-white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z" stroke-linejoin="round"/><path d="M22 2 11 13" stroke-linecap="round"/></svg>
+            Написать в Telegram
+          </a>
+          <a href="tel:+79002709555" class="btn btn-oline">✆ Позвонить</a>
+          <a href="mailto:blackwhite8990@yandex.ru" class="btn btn-oline">✉ Написать на почту</a>
+          <p class="note">Отвечаю обычно в течение дня.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-top">
+          <div class="brand-f">Григорий Чу<span class="dot">.</span>
+            <p>Цифровые продукты под ключ: сайты, боты, AI и автоматизация. Один специалист вместо команды подрядчиков.</p>
+          </div>
+          <nav>
+            <a href="#services">Услуги</a>
+            <a href="#work">Проекты</a>
+            <a href="#about">Обо мне</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#contact">Контакты</a>
+          </nav>
+        </div>
+        <div class="foot-bot">
+          <p class="cr">© 2026 — сделано с вниманием к деталям</p>
+          <a href="https://t.me/GrigoriyChu" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Обсудить проект</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    if (window.gsap) {
+      document.documentElement.classList.add('gsap-ready');
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to('.hero .reveal', {opacity:1, y:0, duration:.9, ease:'power3.out', stagger:.08, startAt:{y:22}});
+      gsap.utils.toArray('#services .reveal, #work .reveal, #about .reveal, #reviews .reveal, #contact .reveal').forEach(el=>{
+        gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',startAt:{y:26},scrollTrigger:{trigger:el,start:'top 90%'}});
+      });
+    }
+    function showAll(){document.querySelectorAll('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'});}
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) showAll();
+    window.addEventListener('load',()=>setTimeout(()=>{ if(window.ScrollTrigger) ScrollTrigger.refresh(); },200));
+    setTimeout(showAll, 2600);
+  </script>
+</body>
+</html>

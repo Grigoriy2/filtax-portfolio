@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-бронирование авто — расчёт стоимости за 2 минуты | ГАЗУЙ</title>
+<meta name="description" content="Забронируйте авто онлайн: выберите машину, даты и опции — цена посчитается сразу. Без предоплаты, подтверждение за 15 минут.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232F6BFF'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3E%D0%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .book-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:20px;align-items:start}
+  .summary{position:sticky;top:20px}
+  .sum-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:11px 0;border-bottom:1px solid #2A2E39}
+  .sum-row.total{border:0;padding-top:16px;font-size:18px;font-weight:800}
+  .sum-row.total .v{font-family:'Unbounded',sans-serif;font-size:26px;color:var(--yellow)}
+  @media(max-width:860px){.book-grid{grid-template-columns:1fr}.summary{position:static}}
+</style>
+</head>
+<body>
+<div class="page"><div class="shell stack">
+
+  <!-- NAV -->
+  <section class="card flush" style="padding-bottom:0">
+    <nav class="nav">
+      <a href="index.html" class="brand"><span class="logo">Г</span><b>ГАЗУЙ</b></a>
+      <div class="nav-links">
+        <a href="index.html">Главная</a><a href="cars.html">Автопарк</a>
+        <a href="booking.html" class="active">Бронирование</a><a href="about.html">О нас</a><a href="contacts.html">Контакты</a>
+      </div>
+      <div class="nav-right">
+        <a href="tel:+74951204567" class="nav-tel">+7 (495) 120-45-67</a>
+        <a href="#booking-form" class="btn btn-primary">К форме</a>
+        <button class="burger" aria-label="Меню">☰</button>
+      </div>
+    </nav>
+    <div style="padding:40px 0 44px">
+      <span class="badge badge-yellow">Без предоплаты · подтверждаем за 15 минут</span>
+      <h1 style="font-weight:600;font-size:clamp(32px,4.4vw,52px);margin-top:16px">Бронирование <span class="accent">онлайн</span></h1>
+      <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:560px;margin-top:14px">
+        Выберите машину, даты и опции — стоимость посчитается справа автоматически. Платить при получении.</p>
+    </div>
+  </section>
+
+  <!-- ФОРМА + ИТОГ -->
+  <section class="card">
+    <div class="book-grid">
+
+      <!-- ЛЕВО: форма -->
+      <form id="booking-form" novalidate>
+        <h3 style="font-size:20px;font-weight:600">1. Машина и даты</h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+          <div class="field" style="grid-column:1/-1">
+            <label for="car">Автомобиль</label>
+            <select id="car" name="car">
+              <option>Lada Granta</option><option>Lada Vesta</option><option>Kia Rio</option>
+              <option>Hyundai Solaris</option><option>Volkswagen Polo</option><option>Mitsubishi Outlander</option>
+              <option>Toyota Camry</option><option>Kia K5</option><option>Mercedes V-class</option><option>BMW 5 series</option>
+            </select>
+          </div>
+          <div class="field"><label for="from">Дата получения</label><input type="date" id="from" name="from"></div>
+          <div class="field"><label for="to">Дата возврата</label><input type="date" id="to" name="to"></div>
+          <div class="field" style="grid-column:1/-1"><label for="place">Куда подать машину</label>
+            <input type="text" id="place" name="place" placeholder="Адрес, аэропорт или «заберу в офисе»"></div>
+        </div>
+
+        <h3 style="font-size:20px;font-weight:600;margin-top:28px">2. Дополнительно</h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+          <label class="opt"><input type="checkbox" name="extra" value="kasko" data-perday="1"><span><span class="ot">КАСКО — 450 ₽/сут</span><span class="od">Полное спокойствие, ноль нервов</span></span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="driver" data-perday="1"><span><span class="ot">Второй водитель — 2500 ₽</span><span class="od">Впишем в договор супруга/коллегу</span></span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="child" data-perday="1"><span><span class="ot">Детское кресло — 250 ₽/сут</span><span class="od">Для самых важных пассажиров</span></span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="gps" data-perday="1"><span><span class="ot">Навигатор — 150 ₽/сут</span><span class="od">Чтобы точно доехать</span></span></label>
+          <label class="opt" style="grid-column:1/-1"><input type="checkbox" name="extra" value="delivery"><span><span class="ot">Подача к подъезду — 900 ₽</span><span class="od">Привезём и отдадим ключи в руку. Иначе заберёте сами в офисе — бесплатно</span></span></label>
+        </div>
+
+        <h3 style="font-size:20px;font-weight:600;margin-top:28px">3. Ваши контакты</h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+          <div class="field"><label for="name">Имя</label><input type="text" id="name" name="name" placeholder="Как к вам обращаться" required></div>
+          <div class="field"><label for="phone">Телефон</label><input type="tel" id="phone" name="phone" placeholder="+7 ___ ___-__-__" required></div>
+          <div class="field" style="grid-column:1/-1"><label for="comment">Комментарий (по желанию)</label>
+            <textarea id="comment" name="comment" rows="2" placeholder="Например: нужна машина к 9 утра, стаж 5 лет"></textarea></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-m" style="width:100%;justify-content:center;padding:16px">Отправить заявку →</button>
+        <p class="note mt-s">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Предоплату не берём.</p>
+      </form>
+
+      <!-- успех -->
+      <div id="booking-done" style="display:none;flex-direction:column;gap:14px;background:var(--accent-soft);border-radius:18px;padding:28px">
+        <div style="font-size:40px">🚗💨</div>
+        <h3 style="font-size:22px;font-weight:600;color:var(--accent)">Заявка принята!</h3>
+        <p style="font-size:15px;line-height:1.6;color:var(--ink-soft)">Менеджер перезвонит в течение 15 минут, подтвердит машину и время подачи. Можно выдыхать — всё под контролем.</p>
+      </div>
+
+      <!-- ПРАВО: итог -->
+      <aside class="card dark summary">
+        <div class="badge badge-dark">Предварительный расчёт</div>
+        <div class="sum-row"><span class="muted">Тариф</span><span class="v" id="sum-rate">—</span></div>
+        <div class="sum-row"><span class="muted">Срок аренды</span><span class="v" id="sum-days">—</span></div>
+        <div class="sum-row"><span class="muted">Аренда</span><span class="v" id="sum-base">—</span></div>
+        <div class="sum-row"><span class="muted">Опции / скидка</span><span class="v" id="sum-extra">—</span></div>
+        <div class="sum-row total"><span>Итого</span><span class="v" id="sum-total">—</span></div>
+        <p class="note" style="color:#8C909C;margin-top:14px">Цена ориентировочная, фиксируется менеджером при подтверждении. ОСАГО и мойка уже включены. Бензин — ваш 😉</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px;font-size:13px;color:#A7ABB6">
+          <span>✓ Без предоплаты</span><span>✓ Отмена бесплатно за сутки</span><span>✓ От 7 дней — скидка 12%</span>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="foot-grid">
+      <div><a href="index.html" class="brand" style="margin-bottom:14px"><span class="logo">Г</span><b>ГАЗУЙ</b></a>
+        <p class="muted" style="font-size:14px;line-height:1.6;max-width:260px">Прокат автомобилей в Москве. Онлайн-бронирование, подача к подъезду, без сюрпризов.</p></div>
+      <div><div style="font-weight:700;margin-bottom:12px">Меню</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+          <a href="cars.html">Автопарк</a><a href="booking.html">Бронирование</a>
+          <a href="about.html">О компании</a><a href="contacts.html">Контакты</a></div></div>
+      <div><div style="font-weight:700;margin-bottom:12px">Контакты</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
+          <a href="tel:+74951204567">+7 (495) 120-45-67</a><a href="mailto:hello@gazuy.ru">hello@gazuy.ru</a>
+          <a href="https://t.me/gazuy_rent">Telegram: @gazuy_rent</a></div></div>
+      <div><div style="font-weight:700;margin-bottom:12px">Режим</div>
+        <div class="muted" style="font-size:14px;line-height:1.7">Пн–Вс<br>08:00 – 23:00<br>Поддержка 24/7</div></div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> ГАЗУЙ. Прокат авто в Москве.</span>
+      <span>ИП Григорьев Г.Г. · ОГРНИП 000000000000000</span></div>
+  </footer>
+
+</div></div>
+<script src="app.js"></script>
+</body>
+</html>
